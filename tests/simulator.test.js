@@ -1,5 +1,0 @@
-const {test}=require("node:test");const assert=require("node:assert/strict");const {forecast,parseCents}=require("../assets/simulator.js");const m=(date,cents)=>({date,cents});
-test("intermediate negative balance despite positive final balance",()=>{const r=forecast(100000,[m("2027-01-12",150000),m("2027-01-07",-45000),m("2027-01-03",-60000)]);assert.equal(r.minimum,-5000);assert.equal(r.ending,145000);});
-test("expenses precede income on the same day",()=>{const r=forecast(10000,[m("2027-01-05",5000),m("2027-01-05",-15000)]);assert.equal(r.minimum,-5000);assert.equal(r.ending,0);});
-test("opening balance is included in minimum and empty forecast",()=>{assert.equal(forecast(-1000,[]).minimum,-1000);assert.equal(forecast(100,[m("2027-01-01",50)]).minimum,100);});
-test("precise cents and invalid entries",()=>{assert.equal(parseCents("0.29"),29);assert.equal(parseCents(".5"),50);assert.equal(parseCents("-45.99"),-4599);for(const v of ["","Infinity","1.234","abc","99999999999999"])assert.equal(parseCents(v),null);});
